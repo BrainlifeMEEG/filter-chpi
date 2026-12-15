@@ -21,7 +21,7 @@ Uses MNE's iterative-fitting cHPI filter (`mne.chpi.filter_chpi`), recommended o
 | | |
 |---|---|
 | **Inputs** | `neuro/meeg/mne/raw` |
-| **Outputs** | `neuro/meeg/mne/raw` · `generic/image/png` · `report/html` |
+| **Outputs** | `neuro/meeg/mne/raw` · `report/html` |
 | **Container** | `brainlifemeeg/mne:1.12.1` |
 | **Resources** | 4 CPUs · 20 GB memory · 2 h walltime |
 | **Run it** | [doi.org/10.25663/brainlife.app.962](https://doi.org/10.25663/brainlife.app.962) |
@@ -37,7 +37,7 @@ Uses MNE's iterative-fitting cHPI filter (`mne.chpi.filter_chpi`), recommended o
 | Output | Datatype | Description |
 |---|---|---|
 | `out_dir` | `neuro/meeg/mne/raw` (tag `chpi-filtered`) | Raw MEG data with cHPI (and line) noise removed (`raw.fif`). |
-| `out_figs` | `generic/image/png` | Power spectral density plots before and after filtering (`psd_before.png`, `psd_after.png`). |
+| `out_figs` | — | Power spectral density plots before and after filtering (`psd_before.png`, `psd_after.png`); not archived, shown in `product.json`. |
 | `out_report` | `report/html` | HTML report comparing original and filtered data (`report.html`). |
 
 <details>
@@ -59,7 +59,7 @@ Uses MNE's iterative-fitting cHPI filter (`mne.chpi.filter_chpi`), recommended o
 
 ### On brainlife.io
 
-Open the App at [doi.org/10.25663/brainlife.app.962](https://doi.org/10.25663/brainlife.app.962), select the raw MEG data (`mne`) from your project, set the parameters and press **Execute**. The results are saved to your project: the filtered data as `neuro/meeg/mne/raw` (tag `chpi-filtered`), the PSD figures as `generic/image/png` and the QC report as `report/html`. Review the before/after PSD plots in the report to confirm that the cHPI coil frequencies (and line noise, if enabled) are gone from the filtered spectrum.
+Open the App at [doi.org/10.25663/brainlife.app.962](https://doi.org/10.25663/brainlife.app.962), select the raw MEG data (`mne`) from your project, set the parameters and press **Execute**. The results are saved to your project: the filtered data as `neuro/meeg/mne/raw` (tag `chpi-filtered`) and the QC report as `report/html`; the PSD figures are shown on the process page. Review the before/after PSD plots in the report to confirm that the cHPI coil frequencies (and line noise, if enabled) are gone from the filtered spectrum.
 
 ### Locally
 
