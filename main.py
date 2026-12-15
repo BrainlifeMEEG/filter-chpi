@@ -67,7 +67,6 @@ from brainlife_utils import (
     add_raw_info_to_product,
     ensure_output_dirs,
     require_config_keys,
-    save_figure_with_base64,
 )
 
 # Setup environment
@@ -112,7 +111,8 @@ if len(hpi_freqs) == 0 and not allow_line_only:
 # == PSD BEFORE ==
 fig_before = raw_orig.compute_psd().plot(exclude='bads', show=False)
 before_path = os.path.join('out_figs', 'psd_before.png')
-before_base64 = save_figure_with_base64(fig_before, before_path, dpi_file=150, dpi_base64=80)
+fig_before.savefig(before_path, dpi=150, bbox_inches='tight')
+plt.close(fig_before)
 
 # == FILTER cHPI / LINE NOISE ==
 print(f"Filtering cHPI{'/line noise' if include_line else ''} "
@@ -129,7 +129,8 @@ mne.chpi.filter_chpi(
 # == PSD AFTER ==
 fig_after = raw.compute_psd().plot(exclude='bads', show=False)
 after_path = os.path.join('out_figs', 'psd_after.png')
-after_base64 = save_figure_with_base64(fig_after, after_path, dpi_file=150, dpi_base64=80)
+fig_after.savefig(after_path, dpi=150, bbox_inches='tight')
+plt.close(fig_after)
 
 # == GENERATE REPORT ==
 print("Generating report...", flush=True)
@@ -155,6 +156,6 @@ add_info_to_product(
     'success'
 )
 add_raw_info_to_product(product_items, raw)
-add_image_to_product(product_items, 'PSD before filtering', base64_data=before_base64)
-add_image_to_product(product_items, 'PSD after filtering', base64_data=after_base64)
+add_image_to_product(product_items, 'PSD before filtering', filepath=before_path)
+add_image_to_product(product_items, 'PSD after filtering', filepath=after_path)
 create_product_json(product_items)
