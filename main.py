@@ -137,7 +137,7 @@ print("Generating report...", flush=True)
 report = mne.Report(title='cHPI Filtering Report')
 report.add_raw(raw_orig, 'Original Data', psd=True)
 report.add_raw(raw, 'cHPI-Filtered Data', psd=True)
-report.save('out_report/report.html', overwrite=True, verbose=False)
+report.save('out_report/report.html', overwrite=True, verbose=False, open_browser=False)
 
 # == SAVE FILTERED DATA ==
 raw.save('out_dir/raw.fif', overwrite=True)
